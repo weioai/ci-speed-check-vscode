@@ -86,7 +86,7 @@ test("README states the product facts exactly, links the key page, and has an an
   assert.ok(readme.includes("sales@weio.ai"));
   assert.ok(readme.includes("Weio, Inc."));
   assert.ok(readme.includes("AI operators"));
-  assert.ok(readme.includes("human owner is accountable"));
+  assert.ok(readme.includes("Weio's code and systems are written and run by AI agents."));
   assert.ok(!/!\[[^\]]*\]\(/.test(readme), "no screenshots");
   const { CHECK_CLASS } = require("../src/core/rules");
   Object.keys(CHECK_CLASS).forEach((id) => assert.ok(readme.includes("### `" + id + "`"), "heading for " + id));
