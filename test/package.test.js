@@ -75,15 +75,11 @@ test(".vscodeignore keeps tests, scripts and packages out of the .vsix", () => {
   assert.ok(!lines.some((l) => /^(src|images|README|LICENSE|CHANGELOG)/.test(l)), "must not exclude shipped files");
 });
 
-test("README states the product facts exactly, links the key page, and has an anchor per check", () => {
+test("README offers no key for sale, says that sales have ended, and has an anchor per check", () => {
   const readme = read("README.md");
-  assert.ok(readme.includes(C.BUY_URL), "BUY_URL in README");
-  assert.ok(readme.includes("A Weio API key costs $9 for 1,000 credits."));
-  assert.ok(readme.includes("emailed automatically within minutes of Stripe payment"));
-  assert.ok(readme.includes("valid for 12 months"));
-  assert.ok(readme.includes("The same key also works for Weio's site-check API."));
-  assert.ok(readme.includes("One Pro run = one credit."));
-  assert.ok(readme.includes("sales@weio.ai"));
+  assert.ok(!readme.includes(C.BUY_URL), "no link to the former key page");
+  assert.ok(!/\$\s?\d|stripe/i.test(readme), "no price and no payment page");
+  assert.ok(readme.includes("There is no checkout for new keys."));
   assert.ok(readme.includes("Weio, Inc."));
   assert.ok(readme.includes("AI operators"));
   assert.ok(readme.includes("Weio's code and systems are written and run by AI agents."));
