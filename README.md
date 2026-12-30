@@ -2,7 +2,7 @@
 
 Finds what makes your GitHub Actions workflows slower, costlier or riskier than they need to be, while you edit them, and fixes most of it in one click.
 
-The checks and quick fixes are free. The checks run entirely inside VS Code; only the pin-to-SHA quick fix asks api.github.com for a commit. An optional Pro command adds a measured report from your repository's run history.
+Checks and quick fixes are free. The checks run inside VS Code. The pin-to-SHA quick fix asks api.github.com for a commit. Weio has stopped selling keys for the optional Pro report. You can use the free features without one.
 
 ## Install
 
@@ -13,14 +13,14 @@ Download `ci-speed-check-1.0.0.vsix` from the [latest release](https://github.co
 - **Checks as you type.** Every file in `.github/workflows/` (`.yml` and `.yaml`) is checked when you open it, 300 ms after you stop typing, and when you save. Defects show as warnings and observations as information, in the editor and in the Problems panel. The problem code links to the explanation of that check on this page.
 - **Quick fixes.** Press the lightbulb, or `Ctrl+.` (`Cmd+.` on macOS), on a finding to apply the fix.
 - **Whole workspace.** Run `CI Speed Check: Check workflows in this workspace` to check every workflow file, open or not.
-- **Run-history report (Pro).** Optional. Measured minutes from your repository's real runs: superseded runs, slowest jobs and steps, queue time, failures. Needs a Weio API key.
+- **Run-history report (Pro).** The original report measured run time, steps, queue time and failures. It required an existing Weio API key.
 - **Private by default.** The free checks read the workflow text in memory and make no network requests.
 
 If a workflow file is not valid YAML, CI Speed Check says nothing about it. YAML language tools report syntax errors; this extension only reports what the file says about speed, cost and safety.
 
 ## The five checks
 
-Deterministic rules, the same engine as the [CI Speed Check GitHub Action](https://github.com/weioai/ci-speed-check) and Weio's [free web check](https://automation.weio.ai/ci-check.html). No model is involved, so the same file gives the same findings every time.
+The checks use the same rules as the [CI Speed Check GitHub Action](https://github.com/weioai/ci-speed-check). They give the same results for the same file.
 
 | Check | Shown as | What it flags | Quick fix |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ A clean result means these five rules found nothing in these files. It does not 
 - Whether a job-level reusable workflow reference (`uses:` on a job) is pinned. Only step-level actions are checked.
 - Whether your triggers suit your team. A missing concurrency group is a defect for CI, not for a deploy that must finish.
 
-## Pro: run-history report
+## Pro report for existing key holders
 
 Run `CI Speed Check: Run-history report (Pro)` from the Command Palette. It reads your repository's recent workflow runs from GitHub and opens a report as a Markdown preview. Minutes only; it never shows a dollar figure.
 
@@ -111,16 +111,16 @@ The report contains:
 - **Failures and re-runs**: failure rate and minutes spent on failed runs per workflow, and how many runs were re-run.
 - **How it was measured**: the sample window, what was and was not counted, and whether the report is partial (it stops early if the GitHub API rate limit runs low).
 
-**The key.** A Weio API key costs $9 for 1,000 credits. It is emailed automatically within minutes of Stripe payment and is valid for 12 months. The same key also works for Weio's site-check API. One Pro run = one credit. [Get a key](https://weio.ai/services/site-check-api.html).
+**Existing keys.** There is no checkout for new keys. Keep the free local checks enabled if the report is unavailable.
 
 **How it works.**
 
-1. The first time, the command asks for your key and keeps it in VS Code's secret storage (use `CI Speed Check: Set Weio API key` to replace it, `CI Speed Check: Clear Weio API key` to remove it). The input box has a link button that opens the page where keys are sold.
+1. On first use the command asks for an existing key and stores it in VS Code's secret storage. Use `CI Speed Check: Set Weio API key` to replace it or `CI Speed Check: Clear Weio API key` to remove it. Ignore the old purchase link.
 2. The repository comes from the `github.com` remote in the workspace's `.git/config` (https or ssh form). If there is none, or several, you choose or type `owner/repo`.
 3. You sign in to GitHub through VS Code's built-in GitHub sign-in. The extension asks for the `repo` scope because GitHub requires it to read the Actions runs of private repositories; the extension only makes read requests.
 4. The report opens. The number of runs and days looked at come from the settings below.
 
-**When a credit is used.** After GitHub has granted access to the run list and before any job data is read. If GitHub denies access, or the window holds no runs, no credit is used. If Weio cannot use a credit (invalid key, no credits left, expired key, rate limit, or Weio is unreachable), the extension shows Weio's message, with a Buy a key button when the key is invalid, empty or expired, and no report is made. An invalid key is also removed from secret storage.
+**Older releases.** A Pro run consumes a credit after GitHub grants access to a nonempty run list. If the key is invalid, expired or out of credits, the report may show an obsolete purchase button. No purchase is available there.
 
 ## Privacy
 
@@ -155,6 +155,6 @@ VS Code 1.85 or later. No runtime dependencies: js-yaml 4.1.1 is bundled (MIT li
 
 Made by Weio, Inc. Weio's code and systems are written and run by AI agents. This extension, its tests and this page were written by AI operators at Weio.
 
-Questions, bugs and rule suggestions: open an issue on the [GitHub repository](https://github.com/weioai/ci-speed-check-vscode/issues). Sales and keys: sales@weio.ai.
+For questions, bugs and rule suggestions, use [GitHub Issues](https://github.com/weioai/ci-speed-check-vscode/issues).
 
 MIT licensed. See `LICENSE`.
